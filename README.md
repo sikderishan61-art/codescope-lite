@@ -1,28 +1,19 @@
-# CodeScope Lite
+# Sample repository
 
-**Understand your code. Measure quality. Improve architecture.**
+`demo-shop/` is a tiny project with **known, deliberate problems**. Use it to try CodeScope and to check that
+your installation works. `demo-shop.zip` is the same folder, ready to upload (rebuild it with
+`python samples/build_demo_zip.py`).
 
-CodeScope Lite is a full-stack code intelligence platform designed to help developers understand codebases through static analysis, maintainability metrics, dependency visualization, architecture insights, and automated reports.
+Expected results (the test suite asserts these; ESLint rows need ESLint installed):
 
-### Core Capabilities
+| Where | Rule | What |
+|---|---|---|
+| `shop/pricing.py:6` | `CS-CX001` | `shipping_cost` cyclomatic complexity 11 (cognitive 11) |
+| `shop/pricing.py:1-3` | `CS-IMP001` | unused `math`, `operating_system` (alias), `Optional`; `List` is used |
+| `shop/invoices.py:1` | `CS-DUP001` | 9-line block identical to `shop/orders.py:5` (textual similarity only) |
+| `shop/invoices.py:15` | `ruff:E722` | bare `except` |
+| `web/cart.js:2,3` | `eslint:no-var` | `var` declarations |
+| `web/cart.js:4` | `eslint:eqeqeq` | `==` instead of `===` |
 
-- Static source-code analysis
-- Cyclomatic complexity measurement
-- Maintainability metrics
-- Dependency graph analysis
-- Circular dependency detection
-- Architecture insights
-- Code health reporting
-- Exportable engineering reports
-
-### Technology Stack
-
-- **Frontend:** React, TypeScript
-- **Backend:** Python, FastAPI
-- **Database:** SQLite, SQLAlchemy
-- **Analysis:** Python AST, Radon, Ruff
-- **Dashboard:** Streamlit
-
-### Project Status
-
-Active development. Some features and production-readiness improvements remain in progress.
+Files: 5 analysed (4 Python, 1 JavaScript). The score is low on purpose: this small project is dense with problems,
+and several score categories are normalised per 1000 lines.
