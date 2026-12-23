@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codescope-analyzer"
+version = "0.4.0"
+description = "Framework-independent analysis engine for CodeScope"
+requires-python = ">=3.11"
+dependencies = ["radon>=6.0.1,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Ruff is run as an external tool; without it, Python linting is reported as "missing".
+quality = ["ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+codescope_analyzer = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
