@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codescope-dashboard"
+version = "0.4.0"
+description = "Streamlit analytics dashboard and report exports for saved CodeScope analyses."
+requires-python = ">=3.11"
+# pandas and numpy come with streamlit/plotly; they are not listed separately.
+dependencies = ["streamlit>=1.40", "plotly>=5.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# `app` (the backend) is imported by the tests only, to create real analysis databases.
+pythonpath = ["src", "../backend", "../analyzer/src"]
+testpaths = ["tests"]
