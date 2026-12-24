@@ -1,0 +1,26 @@
+# CodeScope Lite: everything needed to run the analyzer, the API and the Streamlit dashboard.
+#   python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+#
+# Ranges allow compatible upgrades; the versions the project was tested with are noted at the end.
+# ESLint (optional, for JavaScript/TypeScript) is a Node tool and is not installed by pip.
+
+# API
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic-settings>=2.4,<3
+sqlalchemy>=2.0,<2.2
+
+# Analysis engine
+radon>=6.0.1,<7
+ruff>=0.6,<1
+
+# Dashboard
+streamlit>=1.40,<2
+plotly>=5.24,<8
+
+# This repository's own packages (editable, so edits take effect immediately)
+-e ./analyzer
+-e ./dashboard
+
+# Tested with: Python 3.11, 3.12 and 3.13; fastapi 0.168, uvicorn 0.58, pydantic-settings 2.16,
+# SQLAlchemy 2.1, radon 6.0.1, ruff 0.17, streamlit 1.68, plotly 7.2.

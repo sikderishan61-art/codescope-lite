@@ -1,0 +1,20 @@
+# Lint configuration for CodeScope's own source. (CodeScope itself analyses other projects with
+# `ruff --isolated`, so this file never changes analysis results.)
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+  "analyzer/tests/samples",  # deliberately flawed code with known expected findings. Never run `ruff --fix` here.
+  "samples",
+  "frontend",
+]
+
+[lint]
+select = ["E", "F", "W", "B", "S", "I"]
+ignore = ["E501", "S101"]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S104", "S105", "S106", "S108", "S603", "S607", "E402", "B017"]
+"backend/app/cli.py" = ["S101"]
+
+[lint.isort]
+known-first-party = ["codescope_analyzer", "codescope_dashboard", "app"]
