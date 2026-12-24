@@ -1,0 +1,7 @@
+# Backend (API) only. Used by backend/Dockerfile; for a full local install use ../requirements.txt.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic-settings>=2.4,<3
+sqlalchemy>=2.0,<2.2
+ruff>=0.6,<1
+-e ../analyzer
